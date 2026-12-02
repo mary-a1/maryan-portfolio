@@ -13,7 +13,7 @@ import Markdown from "react-markdown";
 // import { Marquee } from "@/components/ui/marquee";
 import { SparklesText } from "@/components/ui/sparkles-text";
 import dynamic from "next/dynamic";
-
+import { HowIOperate } from "@/components/how-i-operate";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -69,6 +69,8 @@ export default function Page() {
         </BlurFade>
       </section>
 
+      <HowIOperate delay={BLUR_FADE_DELAY * 4.5} />
+      
       <section id="work">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
@@ -167,7 +169,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      
+
       <section id="projects">
         <div className="space-y-12 w-full py-12">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
@@ -180,9 +182,7 @@ export default function Page() {
                   Check out my latest work
                 </h2>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I've worked on a variety of projects, from simple
-                  websites to complex web applications. Here are a few of my
-                  favorites.
+                  Products I own and build, from a money transfer website to an AI agent that runs my job search.
                 </p>
               </div>
             </div>
@@ -223,9 +223,26 @@ export default function Page() {
                 Get in Touch
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Have a project in mind or just want to chat about product? <br />
-                Please reach out and I'm excited to hear from you! 😆
+                Open to Product, Business Systems Analyst and Business Analyst roles. <br />
+                If you're building something people need to trust, let's talk.
               </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                <a
+                  href={`mailto:${DATA.contact.email}`}
+                  className="rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+                >
+                  {DATA.contact.email}
+                </a>
+                <a
+                  href={DATA.contact.social.LinkedIn.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border px-5 py-2 text-sm font-medium hover:bg-muted transition"
+                >
+                  LinkedIn
+                </a>
+              </div>
             </div>
           </BlurFade>
         </div>
