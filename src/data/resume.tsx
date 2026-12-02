@@ -8,9 +8,9 @@ export const DATA = {
   location: "Toronto, ON",
   locationLink: "https://www.google.com/maps/place/toronto",
   description:
-    "Aspiring Product Manager • Customer Facing Platforms • Systems & Product Operations",
+    "Product & Business Systems Analyst • Onboarding, Chatbot & APIs • AI Agent Builder",
   summary:
-    "I'm a product manager who learns by building. I have a CS degree from York, two years of product experience across three Canadian banks, and two real products I work on outside of my day job.\n\nMost recently, I worked on Simplii Financial's customer facing chatbot at CIBC, where I acted as product owner for an eBanking API initiative spanning mobile, web, and chatbot authentication. I owned the PRDs, backlog, and release readiness. My manager wanted to convert me to full time, but the open headcount was at a senior level, so I'm now looking for my next full time product role.\n\nBefore CIBC, I worked on digital onboarding at Tangerine and Scotiabank, and started my career as an Application Security intern building a no code security console. I write SQL well enough to run my own funnel analyses.\n\nOutside of work, I build for people like me. I'm a first generation Somali Canadian, and my family sends money back home regularly. I built **[Amal Transfers](/blog/amal-transfers)** end to end (Next.js, Node.js) for my community remittance business, because I know firsthand what a confusing flow costs the people using it. I also co-launched **[MAALIN Activewear](/blog/maalin-active)**, a modest activewear brand, with my partner Hana. She owns the brand and inventory, and I run digital operations on Shopify, including product, UX, navigation, pricing, and conversion. It's where I learned that merchant product decisions are a constant tradeoff between discovery, trust, and conversion. Both have taught me more about user behaviour than any course has.",
+    "My family sends money back home regularly, so I know firsthand what a confusing flow costs the person using it. That's the lens I bring to every product I work on.\n\nI'm a product and systems person with a CS degree from York and an engineer's habits. I started in Application Security at Scotiabank, then worked in product across three Canadian banks. Most recently I owned Simplii's customer-facing chatbot channel at CIBC as acting product owner. My manager wanted to convert me to full time, but the open headcount was at a senior level.\n\nToday I'm the Product Owner for **[Amal Express Money Transfer's](/blog/amal-transfers)** Toronto website, and I run digital operations for **[MAALIN Activewear](/blog/maalin-active)**, a modest activewear brand I co-launched with my partner Hana.\n\nI'm also AI-driven in how I work. I build my own agents with Claude and MCP, and I design validation checks so every AI output stays accurate to the source. Speed is only useful if it's right.",
   avatarUrl: "/me.png",
   skills: [
     // Product / Business (used temporarily by page.tsx)
@@ -42,13 +42,15 @@ export const DATA = {
   ],
   productSkills: [
     "Product Requirements (PRDs)",
+    "User Stories & Acceptance Criteria",
+    "UAT & Regression Testing",
     "Roadmapping & Prioritization",
-    "SQL & Funnel Analysis",
-    "A/B Testing & Experimentation",
+    "Root Cause Analysis",
     "User Research",
-    "Conversion Optimization",
+    "Funnel Analysis",
     "Stakeholder Management",
     "API Integrations",
+    "AI Agents (Claude, MCP)",
   ],
   technicalSkills: [
     "JavaScript",
@@ -97,7 +99,7 @@ export const DATA = {
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/maryanali-pm",
+        url: "http://www.linkedin.com/in/maryanali-",
         icon: Icons.linkedin,
         navbar: true,
       },
@@ -107,17 +109,28 @@ export const DATA = {
         icon: Icons.email,
         navbar: false,
       },
-      ADS: {
-        name: "Amina Designs Co",
-        url: "https://aminadesignstudio.ca",
-        icon: Icons.globe,
-        navbar: true,
-      },
+      // ADS: {
+      //   name: "Amina Designs Co",
+      //   url: "https://aminadesignstudio.ca",
+      //   icon: Icons.globe,
+      //   navbar: true,
+      // },
 
     },
   },
 
   work: [
+    {
+      company: "Amal Express Money Transfer",
+      href: "https://amaltransfers.ca",
+      location: "Toronto, ON",
+      title: "Product Owner",
+      logoUrl: "/amal.jpeg",
+      start: "Jan 2026",
+      end: "Present",
+      description:
+        "Own the product vision, roadmap and backlog for the Toronto branch website of a 3M+ customer money transfer network. Led discovery with the business owners, scoped the MVP, wrote 10+ user stories and ran UAT with 15 test cases, launching in 4 weeks. Set launch KPIs with the analytics team and documented the system for vendor handover.",
+    },
     {
       company: "Simplii Financial",
       href: "https://www.simplii.com",
@@ -127,7 +140,7 @@ export const DATA = {
       start: "May 2025",
       end: "Dec 2025",
       description:
-        "Acting Product Owner for Simplii's customer-facing chatbot team — owned PRDs, backlog priorities, and release readiness for an eBanking API initiative spanning mobile, web, and chatbot authentication. Cut authentication latency by ~2 seconds and reduced sprint-over-sprint service deviations by 10%. Wrote requirements engineering didn't have to chase me about, ran SQL on funnel data to find drop-offs, and partnered with eng on QA, regression testing, and release support."
+        "Owned Simplii's customer-facing chatbot channel end-to-end as acting product owner, accountable for PRDs, changes and releases. Led the chatbot workstream of the eBanking API change with 2 engineering and integration teams, delivered the Known As name feature across 3 channels, and designed 20+ pilot test cases for an overnight weekend release.",
     },
     {
       company: "Tangerine",
@@ -138,7 +151,7 @@ export const DATA = {
       start: "May 2024",
       end: "Aug 2024",
       description:
-        "Mapped end-to-end customer onboarding workflows across systems to identify the gaps causing duplicate account creation. Defined backend validation rules that improved data integrity by ~10%. Synthesized IVR data, customer feedback, and user research into requirements that PMs and engineering used to plan the next quarter of onboarding work.",
+        "Traced duplicate accounts in Refer a Friend to an unflagged KYC gap, defined validation rules and pitched a fix to leadership. Benchmarked onboarding against 10+ banks and synthesized IVR call data, customer feedback and stakeholder interviews to document onboarding friction.",
     },
     {
       company: "Scotiabank",
@@ -149,7 +162,7 @@ export const DATA = {
       start: "Jan 2024",
       end: "Apr 2024",
       description:
-        "Translated Bill 64 (Quebec's modernized privacy law) into system requirements and documentation engineering could ship against — owned compliance updates through review with zero audit issues. Used customer behaviour data to identify friction in onboarding and proposed changes that lifted task completion ~12% in usability testing. Communicated weekly project risks to senior stakeholders, translating engineering blockers into business decisions.",
+        "Turned Bill 64 privacy obligations into system requirements with analytics and BSA partners, with zero audit issues. Owned a Profile Settings menu feature, defining calls to action and scope; it was adopted into the team roadmap.",
     },
     {
       company: "Scotiabank",
@@ -160,7 +173,7 @@ export const DATA = {
       start: "Sept 2023",
       end: "Dec 2023",
       description:
-        "Built a no-code security console aggregating platform health data across teams — used internally for reporting, monitoring, and incident triage. Standardized the incident escalation workflow across UAT and production environments. This is also where I learned how to talk to engineering teams without making them want to throw their laptops, which turned out to be the most valuable PM skill I picked up.",
+        "Built a no-code security console aggregating platform health data across teams, used for reporting, monitoring and incident triage. Standardized incident escalation across UAT and production. This is also where I learned how to talk to engineering teams without making them want to throw their laptops.",
     },
   ],
   education: [
@@ -182,7 +195,7 @@ export const DATA = {
     },
   ],
   projects: [
-     {
+    {
       title: "Maalin Activewear",
       href: "https://maalinactive.com",
       dates: "2025 - Present",
@@ -216,18 +229,17 @@ export const DATA = {
     {
       title: "Amal Transfers - Real-Time Transaction Platform",
       href: "https://amaltransfers.ca",
-      dates: "2024 - Present",
+      dates: "Jan 2026 - Present",
       active: true,
       description:
-        "A cross-border remittance platform I designed and shipped end-to-end. Real-time exchange rate logic, transparent fee breakdowns, and a bidirectional calculator built specifically for users who send money to family.",
-      technologies: [
-        "Product Strategy",
-        "UX",
-        "Fintech",
-        "Comparative Analysis",
-        "Next.js",
-        "Node.js",
-      ],
+        "The customer-facing website I own as Product Owner for a Toronto money transfer business. Live exchange rates, transparent fee breakdowns and a two-way calculator, built for people sending money to family.", technologies: [
+          "Product Strategy",
+          "UX",
+          "Fintech",
+          "Comparative Analysis",
+          "Next.js",
+          "Node.js",
+        ],
       links: [
         {
           type: "Case Study",
@@ -244,52 +256,64 @@ export const DATA = {
       video: "",
     },
     {
-      title: "PharmAli - Scalable Web Platform MVP",
-      href: "https://github.com/IrhaAli/PharmAli",
-      dates: "2023",
-      active: false,
+      title: "AI Job Search Agent",
+      href: "",
+      dates: "Mar 2026 - Present",
+      active: true,
       description:
-        "A healthcare-focused product concept exploring medication management and accessibility. Led problem framing, UX decisions, and feature prioritization, supported by a full-stack implementation.",
-      technologies: [
-        "Product Thinking",
-        "UX Research",
-        "Healthcare",
-        "React",
-        "Node.js",
-      ],
-      links: [
-        {
-          type: "GitHub",
-          href: "https://github.com/IrhaAli/PharmAli",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
+        "An agent I built with Claude and MCP that ranks new job postings daily, tracks applications on a dashboard and drafts tailored documents in Google Drive, with validation checks that keep outputs accurate to source material.",
+      technologies: ["Claude", "MCP", "AI Agents", "Google Drive", "Prompt Design"],
+      links: [],
       image: "",
       video: "",
     },
-    {
-      title: "Scheduler",
-      href: "https://github.com/mary-a1/scheduler",
-      dates: "2023",
-      active: false,
-      description:
-        "A scheduling application built to handle real-world constraints such as availability, conflicts, and state management. Focused on clean data modeling and predictable system behavior.",
-      technologies: [
-        "System Design",
-        "Data Modeling",
-        "APIs",
-        "JavaScript",
-      ],
-      links: [
-        {
-          type: "GitHub",
-          href: "https://github.com/mary-a1/scheduler",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
-    },
+    // {
+    //   title: "PharmAli - Scalable Web Platform MVP",
+    //   href: "https://github.com/IrhaAli/PharmAli",
+    //   dates: "2023",
+    //   active: false,
+    //   description:
+    //     "A healthcare-focused product concept exploring medication management and accessibility. Led problem framing, UX decisions, and feature prioritization, supported by a full-stack implementation.",
+    //   technologies: [
+    //     "Product Thinking",
+    //     "UX Research",
+    //     "Healthcare",
+    //     "React",
+    //     "Node.js",
+    //   ],
+    //   links: [
+    //     {
+    //       type: "GitHub",
+    //       href: "https://github.com/IrhaAli/PharmAli",
+    //       icon: <Icons.github className="size-3" />,
+    //     },
+    //   ],
+    //   image: "",
+    //   video: "",
+    // },
+    // {
+    //   title: "Scheduler",
+    //   href: "https://github.com/mary-a1/scheduler",
+    //   dates: "2023",
+    //   active: false,
+    //   description:
+    //     "A scheduling application built to handle real-world constraints such as availability, conflicts, and state management. Focused on clean data modeling and predictable system behavior.",
+    //   technologies: [
+    //     "System Design",
+    //     "Data Modeling",
+    //     "APIs",
+    //     "JavaScript",
+    //   ],
+    //   links: [
+    //     {
+    //       type: "GitHub",
+    //       href: "https://github.com/mary-a1/scheduler",
+    //       icon: <Icons.github className="size-3" />,
+    //     },
+    //   ],
+    //   image: "",
+    //   video: "",
+    // },
     // {
     //   title: "Quiz App",
     //   href: "https://github.com/mary-a1/Quiz-App",
