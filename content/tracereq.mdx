@@ -1,0 +1,130 @@
+---
+title: TraceReq
+type: case-study
+publishedAt: 2026-12-18
+description: An AI requirements assistant that turns meeting transcripts into verified user stories, action items and a follow-up email, and refuses to trust its own output.
+image: /tracereq-review.png
+---
+
+## TraceReq: **Product Case Study**
+
+## TL;DR
+
+TraceReq turns a messy meeting transcript into user stories, conflicts, open questions and assumptions. Every item has to cite the exact words it came from, and plain code (not another AI) checks that those words really appear in the transcript. A person then reviews each item and leaves with a meeting recap, Jira-ready stories and a follow-up email.
+
+**Scope:**
+- Solo build: problem framing, product brief, UX, frontend, backend, prompt design, testing and evaluation
+- Tech: Next.js, React, Claude API (Haiku 5.5), plain JavaScript for verification, Vercel
+- Live demo: [tracereq-three.vercel.app](https://tracereq-three.vercel.app) (the samples are free to try)
+- Code: [github.com/mary-a1/tracereq](https://github.com/mary-a1/tracereq)
+
+![TraceReq review screen](/tracereq-review.png)
+
+---
+
+## The problem
+
+Requirements almost always start as conversation: a kickoff call, a triage sync, a client workshop. Someone then has to turn that conversation into a backlog. It takes hours, details get lost, and if you weren't in the room, you are working from someone else's memory.
+
+AI can draft a backlog in seconds. It can also invent a requirement nobody asked for and present it with complete confidence. A made-up requirement that reaches a sprint is expensive.
+
+I have lived both sides of this. As acting product owner for Simplii's chatbot channel, I translated stakeholder conversations into requirements and often did the BSA work myself. I wanted to know whether AI could speed that up without making it less trustworthy.
+
+---
+
+## Context and constraints
+
+- **Trust over speed.** A faster draft is worthless if a reviewer has to re-check every line by hand.
+- **No real company data.** Every sample is fictional. The app stores nothing.
+- **A public demo on a personal budget.** Anyone can try it, so it had to be cheap and protected from abuse.
+- **One person.** Scope had to fit a couple of weeks, not a quarter.
+
+---
+
+## The decisions that mattered
+
+### 1. The model drafts, code verifies
+
+The AI must attach an exact quote to every item. A separate JavaScript module then searches the transcript for that quote, ignoring case, punctuation and spacing.
+
+- **Supported:** the quote is in the transcript
+- **Close match:** reworded, with at least 85% word overlap with one sentence
+- **Unverified:** the quote does not exist, so the model may have invented it
+
+I deliberately did not use a second AI call to check the first. A model grading its own work is still a model. A string match is boring, but it is repeatable, testable and fast. On a real run, verification took 33 milliseconds.
+
+### 2. "I am guessing" is different from "I made this up"
+
+Early on, every item without a source looked the same. But an AI that says "this is my inference" is being honest, and an AI that cites a quote that doesn't exist is not. So the model is told to mark its inferences as **Assumptions** with no quote, and only a fake citation is flagged as **Unverified**. Unverified items cannot be accepted until a person edits them.
+
+### 3. Each kind of item needs its own review question
+
+My first review screen had the same three buttons everywhere: Approve, Edit, Reject. When I tested it on a real transcript, I couldn't tell what "approve" meant for a conflict, and I ended up typing answers into the question text. So each tab now asks one question with its own actions:
+
+| Tab | The question | Actions |
+|---|---|---|
+| User stories | Will the team build this, and can QA test it? | Approve, Edit, Reject |
+| Conflicts | Is this disagreement still open? | Mark resolved (record the decision), Keep open (assign an owner) |
+| Open questions | Does someone need to answer this? | Answered (record it), Follow up (owner and date) |
+| Assumptions | Is this actually true? | Confirm, Needs checking (owner and date) |
+| NFR gaps | Does this missing area matter? | Needs attention, Not relevant |
+
+### 4. The output is a recap, not a list
+
+The first export was a dump of approved items. Nobody would send it. The real job after a meeting is telling people what was decided and who does what next. So the export became a meeting recap: decisions, an action items table with owners and dates, requirements, and a traceability table that links every item back to its source quote. A follow-up email is built from the same review, with no extra AI call.
+
+![Follow-up email built from the review](/tracereq-email.png)
+
+### 5. Cheap by design
+
+The live demo uses Claude Haiku 5.5, which costs about a tenth of a cent per run. Three sample scenarios run for free with prepared drafts. API credits are prepaid, so the budget is a hard cap, and each visitor is limited to five live runs an hour.
+
+---
+
+## What testing taught me
+
+Every one of these came from actually using the product, not from planning it.
+
+| What broke | What I changed |
+|---|---|
+| The API rejected a setting newer models no longer support | Removed it. Caught on the first live call. |
+| The model returned malformed JSON on a real transcript | Switched to a schema-enforced response, so the format is guaranteed and only the content needs checking |
+| "customer's" did not match "customers" | Fixed the text matching. Caught by a unit test I wrote for exactly this kind of case. |
+| Reviewers did not know what each button meant | Added a one-line prompt per tab and type-specific actions |
+| The export read like raw data and had the wrong title | Rebuilt it as a recap with action items and a follow-up email |
+
+The most important lesson was about the limits of verification. On one run, the tool flagged a "conflict" over a marketing banner that had actually been settled later in the same call. Both quotes were real, so both passed the check. **Code can prove a quote exists. It cannot prove the AI understood it.** That is why every item still goes through a person, and why the review step is the product, not an afterthought.
+
+---
+
+## Results
+
+**Test scenarios:** three fictional meetings, each with planted conflicts, vague terms, missing non-functional requirements and one invented requirement.
+- All three invented requirements were caught as Unverified before review
+- 100% of planted conflicts, open questions and NFR gaps were flagged
+
+**A live run on a checkout bug triage transcript:**
+- 15 items drafted in 7.4 seconds
+- 80% traceable to exact quotes, 0 unverified
+- Surfaced an untracked follow-up nobody had owned yet: whether the same bug affects Android
+
+---
+
+## What I learned
+
+- **The interesting product work in AI is everything around the model.** The prompt took an hour. The verification, review flow and output took the rest.
+- **Verification and judgment are separate jobs.** Code is good at "does this exist." People are needed for "does this mean what the AI thinks."
+- **Usability testing on myself still counts.** My own confusion with the first review screen led to the biggest improvement.
+
+---
+
+## Next steps
+
+- A Resolved state that carries decisions straight into the recap
+- File upload for transcripts from Teams, Zoom or Google Meet
+- Saving reviews, so a recap can be updated after follow-ups come back
+- A larger test set of 15 scenarios, scoring live model output over time
+
+---
+
+### 🔗 Try it yourself: [tracereq-three.vercel.app](https://tracereq-three.vercel.app) 🙂
