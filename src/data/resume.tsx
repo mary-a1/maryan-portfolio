@@ -196,6 +196,41 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "TraceReq - AI Requirements Assistant",
+      href: "https://tracereq-three.vercel.app",
+      dates: "Dec 2026",
+      active: true,
+      description:
+        "Turns meeting transcripts into user stories, conflicts and open questions. AI drafts each item with a cited quote, then plain code checks every quote against the transcript, so invented requirements are caught before anyone approves them. Ends with a meeting recap, Jira CSV and a follow-up email.",
+      technologies: [
+        "Claude API",
+        "LLM Verification",
+        "Requirements Engineering",
+        "Product Strategy",
+        "Next.js",
+        "Evals",
+      ],
+      links: [
+        {
+          type: "Live Demo",
+          href: "https://tracereq-three.vercel.app",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Case Study",
+          href: "/blog/tracereq",
+          icon: <NotebookIcon className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/mary-a1/tracereq",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+    {
       title: "Maalin Activewear",
       href: "https://maalinactive.com",
       dates: "2025 - Present",
